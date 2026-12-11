@@ -1,0 +1,931 @@
+
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#111111">
+<title>Karolina & Marcin — The Wedding</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --black: #111111;
+    --cream: #f3f0e9;
+    --gold: #b6a48a;
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Manrope', sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--black);
+    color: var(--cream);
+    font-family: var(--sans);
+    overflow-x: hidden;
+    padding-bottom: 85px;
+}
+
+button, input, select, textarea {
+    font: inherit;
+}
+
+button, a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+img {
+    width: 100%;
+    display: block;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    line-height: 1.8;
+}
+
+h2 {
+    font-family: var(--serif);
+    font-size: clamp(42px, 9vw, 76px);
+    font-weight: 400;
+    line-height: 1;
+    margin: 25px 0;
+}
+
+p {
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* FILMOWE INTRO */
+
+.hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    filter: grayscale(100%) brightness(.72);
+    animation: cinema 18s ease-out both;
+    z-index: -2;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        180deg,
+        rgba(0,0,0,.25),
+        transparent 30%,
+        rgba(0,0,0,.85)
+    );
+    z-index: -1;
+}
+
+@keyframes cinema {
+    from { transform: scale(1.12); }
+    to { transform: scale(1); }
+}
+
+.topbar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 28px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-family: var(--serif);
+    font-size: 27px;
+}
+
+.hero-content {
+    text-align: center;
+    width: 100%;
+    padding: 60px 20px 55px;
+    animation: intro 1.8s ease both;
+}
+
+@keyframes intro {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero h1 {
+    font-family: var(--serif);
+    font-weight: 400;
+    font-size: clamp(70px, 17vw, 145px);
+    line-height: .78;
+    letter-spacing: -3px;
+    margin: 30px 0;
+}
+
+.hero h1 span {
+    display: block;
+    font-size: .48em;
+    font-style: italic;
+    margin: 14px 0;
+}
+
+.date {
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-top: 30px;
+}
+
+.scroll {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 40px;
+    font-size: 9px;
+    letter-spacing: 3px;
+}
+
+.scroll::after {
+    content: "";
+    height: 45px;
+    width: 1px;
+    background: var(--cream);
+}
+
+/* SEKCJE */
+
+.section {
+    padding: 90px 26px;
+    text-align: center;
+}
+
+.light {
+    background: var(--cream);
+    color: var(--black);
+}
+
+.container {
+    max-width: 760px;
+    margin: auto;
+}
+
+.line {
+    width: 1px;
+    height: 55px;
+    background: currentColor;
+    opacity: .4;
+    margin: 30px auto;
+}
+
+.signature {
+    font-family: var(--serif);
+    font-size: 32px;
+    font-style: italic;
+    margin-top: 30px;
+}
+
+.photo {
+    height: 480px;
+    overflow: hidden;
+}
+
+.photo img {
+    height: 100%;
+    object-fit: cover;
+    filter: grayscale(100%);
+}
+
+/* ODLICZANIE */
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 45px;
+}
+
+.countdown strong {
+    display: block;
+    font-family: var(--serif);
+    font-size: clamp(38px, 11vw, 65px);
+    font-weight: 400;
+    font-variant-numeric: tabular-nums;
+}
+
+.countdown small {
+    font-size: 9px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.chapter {
+    color: var(--gold);
+}
+
+/* HARMONOGRAM */
+
+.timeline {
+    margin: 45px auto 0;
+    max-width: 450px;
+}
+
+.event {
+    display: grid;
+    grid-template-columns: 75px 1fr;
+    gap: 20px;
+    text-align: left;
+    padding: 25px 0;
+    border-bottom: 1px solid #11111122;
+}
+
+.event time {
+    font-family: var(--serif);
+    font-size: 30px;
+}
+
+.event h3 {
+    font-family: var(--serif);
+    font-size: 27px;
+    font-weight: 500;
+}
+
+.event p {
+    font-size: 12px;
+    opacity: .65;
+}
+
+/* PRZYCISKI */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 54px;
+    padding: 17px 30px;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    transition: opacity .2s;
+}
+
+.btn:hover {
+    opacity: .75;
+}
+
+.sticky-rsvp {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    background: #111111ee;
+    backdrop-filter: blur(15px);
+    padding: 12px 20px;
+    padding-bottom: max(12px, env(safe-area-inset-bottom));
+    border-top: 1px solid #ffffff20;
+}
+
+.sticky-rsvp button {
+    background: var(--cream);
+    color: var(--black);
+    border: none;
+    width: 100%;
+    max-width: 500px;
+    display: flex;
+    margin: auto;
+}
+
+/* FORMULARZ RSVP */
+
+dialog {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: 550px;
+    max-height: 92dvh;
+    margin: 0 auto;
+    border: none;
+    border-radius: 22px 22px 0 0;
+    padding: 30px 25px;
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+    background: var(--cream);
+    color: var(--black);
+    overflow-y: auto;
+}
+
+dialog[open] {
+    animation: slideUp .35s ease;
+}
+
+dialog::backdrop {
+    background: #000a;
+    backdrop-filter: blur(6px);
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+.close {
+    display: block;
+    margin-left: auto;
+    border: none;
+    background: transparent;
+    font-size: 30px;
+    min-width: 44px;
+    min-height: 44px;
+    cursor: pointer;
+}
+
+dialog h2 {
+    font-size: 45px;
+    margin: 15px 0;
+}
+
+form {
+    margin-top: 25px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 15px;
+    border: 1px solid #bcb8b0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--black);
+    font-size: 16px;
+    margin-bottom: 20px;
+}
+
+textarea {
+    min-height: 85px;
+    resize: vertical;
+}
+
+form .btn {
+    background: var(--black);
+    color: var(--cream);
+    width: 100%;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.success {
+    text-align: center;
+    padding: 30px 0;
+}
+
+.footer {
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.footer h2 {
+    font-size: 42px;
+    font-style: italic;
+}
+
+/* ANIMACJE PRZEWIJANIA */
+
+.reveal {
+    opacity: 1;
+    transform: none;
+}
+
+.js .reveal:not(.visible) {
+    opacity: 0;
+    transform: translateY(25px);
+}
+
+.reveal {
+    transition: opacity .9s, transform .9s;
+}
+
+@media (min-width: 768px) {
+    .section {
+        padding: 120px 40px;
+    }
+
+    .photo {
+        height: 650px;
+    }
+
+    dialog {
+        inset: 0;
+        margin: auto;
+        border-radius: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .js .reveal:not(.visible) {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- EKRAN STARTOWY -->
+
+<header class="hero">
+
+    <img class="hero-image"
+         src="https://images.unsplash.com/photo-1519741497674-611481863552?w=1400&q=85&fit=crop"
+         alt="Romantyczna fotografia ślubna"
+         fetchpriority="high">
+
+    <div class="topbar">
+        <div class="logo">K / M</div>
+        <a class="eyebrow" href="#details">The Wedding</a>
+    </div>
+
+    <div class="hero-content">
+        <div class="eyebrow">A love story by</div>
+
+        <h1>
+            Karolina
+            <span>&</span>
+            Marcin
+        </h1>
+
+        <div class="date">19 . 06 . 2027</div>
+
+        <a href="#invitation" class="scroll">
+            ODKRYJ NASZĄ HISTORIĘ
+        </a>
+    </div>
+
+</header>
+
+<!-- ZAPROSZENIE -->
+
+<section class="section light" id="invitation">
+    <div class="container reveal">
+
+        <div class="eyebrow">Chapter 01 / The Invitation</div>
+
+        <h2>To właśnie<br><i>nasz moment.</i></h2>
+
+        <div class="line"></div>
+
+        <p>
+            Są chwile, które zostają z nami na zawsze.
+            Są ludzie, bez których te chwile nie byłyby takie same.
+            <br><br>
+            Z ogromną radością zapraszamy Was
+            do wspólnego świętowania początku
+            najpiękniejszego rozdziału naszego życia.
+        </p>
+
+        <div class="signature">Karolina & Marcin</div>
+
+    </div>
+</section>
+
+<div class="photo">
+    <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?w=1200&q=80&fit=crop"
+         alt="Para młoda"
+         loading="lazy">
+</div>
+
+<!-- ODLICZANIE -->
+
+<section class="section">
+    <div class="container reveal">
+
+        <div class="eyebrow chapter">
+            Chapter 02 / Save the date
+        </div>
+
+        <h2>Forever<br><i>starts here.</i></h2>
+
+        <p>19 czerwca 2027</p>
+
+        <div class="countdown">
+            <div>
+                <strong id="days">00</strong>
+                <small>Dni</small>
+            </div>
+            <div>
+                <strong id="hours">00</strong>
+                <small>Godzin</small>
+            </div>
+            <div>
+                <strong id="minutes">00</strong>
+                <small>Minut</small>
+            </div>
+            <div>
+                <strong id="seconds">00</strong>
+                <small>Sekund</small>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- HARMONOGRAM -->
+
+<section class="section light" id="details">
+    <div class="container reveal">
+
+        <div class="eyebrow">
+            Chapter 03 / The Big Day
+        </div>
+
+        <h2>Plan naszego<br><i>dnia.</i></h2>
+
+        <div class="timeline">
+
+            <div class="event">
+                <time>15:00</time>
+                <div>
+                    <h3>Ceremonia</h3>
+                    <p>Powiedzmy sobie „tak”.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <time>16:30</time>
+                <div>
+                    <h3>Powitanie gości</h3>
+                    <p>Życzenia i pierwszy toast.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <time>17:00</time>
+                <div>
+                    <h3>Przyjęcie weselne</h3>
+                    <p>Wspólna kolacja i rozmowy.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <time>19:00</time>
+                <div>
+                    <h3>Pierwszy taniec</h3>
+                    <p>Niech rozpocznie się zabawa.</p>
+                </div>
+            </div>
+
+            <div class="event">
+                <time>00:00</time>
+                <div>
+                    <h3>Midnight moments</h3>
+                    <p>Noc pełna wspomnień.</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- LOKALIZACJA -->
+
+<section class="section">
+    <div class="container reveal">
+
+        <div class="eyebrow chapter">
+            Chapter 04 / The Venue
+        </div>
+
+        <h2>Spotkajmy<br><i>się tutaj.</i></h2>
+
+        <p>
+            Miejsce naszego wesela<br>
+            Adres zostanie uzupełniony
+        </p>
+
+        <div class="line"></div>
+
+        <p>Szczegóły dojazdu już wkrótce.</p>
+
+    </div>
+</section>
+
+<div class="photo">
+    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1200&q=80&fit=crop"
+         alt="Eleganckie przyjęcie"
+         loading="lazy">
+</div>
+
+<!-- RSVP -->
+
+<section class="section light">
+    <div class="container reveal">
+
+        <div class="eyebrow">
+            Chapter 05 / RSVP
+        </div>
+
+        <h2>Będziecie<br><i>z nami?</i></h2>
+
+        <p>
+            Nie wyobrażamy sobie tego dnia bez Was.
+            Prosimy o potwierdzenie obecności
+            do 19 maja 2027.
+        </p>
+
+        <div class="line"></div>
+
+        <button class="btn" onclick="openRSVP()">
+            Potwierdź obecność ↗
+        </button>
+
+    </div>
+</section>
+
+<footer class="footer">
+    <div class="eyebrow">See you at our wedding</div>
+    <h2>Karolina & Marcin</h2>
+    <div class="eyebrow">Est. 2027</div>
+</footer>
+
+<!-- STAŁY PRZYCISK MOBILE -->
+
+<div class="sticky-rsvp">
+    <button class="btn" onclick="openRSVP()">
+        Potwierdź obecność &nbsp; ↗
+    </button>
+</div>
+
+<!-- WYSUWANY FORMULARZ -->
+
+<dialog id="rsvpDialog" aria-labelledby="rsvpTitle">
+
+    <button class="close"
+            aria-label="Zamknij formularz"
+            onclick="closeRSVP()">×</button>
+
+    <div id="formContent">
+
+        <div class="eyebrow">Karolina & Marcin</div>
+        <h2 id="rsvpTitle">Twoje RSVP</h2>
+
+        <p>Dołącz do naszej historii.</p>
+
+        <form id="rsvpForm">
+
+            <label for="guestName">Imię i nazwisko</label>
+            <input id="guestName"
+                   name="name"
+                   autocomplete="name"
+                   placeholder="Jan Kowalski"
+                   required>
+
+            <label for="attendance">Czy będziesz z nami?</label>
+
+            <select id="attendance" name="attendance" required>
+                <option value="yes">
+                    Tak, z przyjemnością!
+                </option>
+                <option value="no">
+                    Niestety, nie mogę
+                </option>
+            </select>
+
+            <div id="guestDetails">
+
+                <label for="companion">Osoba towarzysząca</label>
+
+                <select id="companion" name="companion">
+                    <option value="no">Nie</option>
+                    <option value="yes">Tak</option>
+                </select>
+
+                <div id="companionDetails" hidden>
+                    <label for="companionName">
+                        Imię i nazwisko osoby towarzyszącej
+                    </label>
+
+                    <input id="companionName"
+                           name="companionName"
+                           disabled>
+                </div>
+
+                <label for="diet">Preferencje żywieniowe</label>
+
+                <select id="diet" name="diet">
+                    <option>Menu tradycyjne</option>
+                    <option>Wegetariańskie</option>
+                    <option>Wegańskie</option>
+                    <option>Inne</option>
+                </select>
+
+            </div>
+
+            <label for="message">Dodatkowe informacje</label>
+
+            <textarea id="message"
+                      name="message"
+                      placeholder="Alergie, uwagi, wiadomość dla nas..."></textarea>
+
+            <button type="submit" class="btn">
+                Zapisz odpowiedź
+            </button>
+
+        </form>
+    </div>
+
+    <div id="successMessage" class="success" hidden>
+        <div class="eyebrow">Thank you</div>
+        <h2>Dziękujemy!</h2>
+        <p>
+            Twoja odpowiedź została zapisana
+            na tym urządzeniu.
+            To wersja demonstracyjna —
+            odpowiedź nie została wysłana do pary młodej.
+        </p>
+
+        <br>
+
+        <button class="btn" onclick="closeRSVP()">
+            Wróć do zaproszenia
+        </button>
+    </div>
+
+</dialog>
+
+<script>
+
+// DATA ŚLUBU — ZMIEŃ TUTAJ
+
+const weddingDate = new Date(
+    "2027-06-19T15:00:00+02:00"
+).getTime();
+
+function updateCountdown() {
+    const distance = Math.max(0, weddingDate - Date.now());
+
+    const values = {
+        days: Math.floor(distance / 86400000),
+        hours: Math.floor(distance / 3600000) % 24,
+        minutes: Math.floor(distance / 60000) % 60,
+        seconds: Math.floor(distance / 1000) % 60
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+        document.getElementById(id).textContent =
+            String(value).padStart(2, "0");
+    });
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// ANIMACJE PODCZAS PRZEWIJANIA
+
+if ("IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+
+    const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+                observer.unobserve(entry.target);
+            }
+        });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(el => {
+        observer.observe(el);
+    });
+}
+
+// FORMULARZ RSVP
+
+const dialog = document.getElementById("rsvpDialog");
+const form = document.getElementById("rsvpForm");
+const attendance = document.getElementById("attendance");
+const companion = document.getElementById("companion");
+const companionName = document.getElementById("companionName");
+
+function openRSVP() {
+    document.getElementById("formContent").hidden = false;
+    document.getElementById("successMessage").hidden = true;
+    dialog.showModal();
+    document.body.style.overflow = "hidden";
+}
+
+function closeRSVP() {
+    dialog.close();
+}
+
+dialog.addEventListener("close", () => {
+    document.body.style.overflow = "";
+});
+
+function updateForm() {
+    const attending = attendance.value === "yes";
+    const withCompanion = attending && companion.value === "yes";
+
+    document.getElementById("guestDetails").hidden = !attending;
+    companion.disabled = !attending;
+    document.getElementById("diet").disabled = !attending;
+
+    document.getElementById("companionDetails").hidden =
+        !withCompanion;
+
+    companionName.disabled = !withCompanion;
+    companionName.required = withCompanion;
+}
+
+attendance.addEventListener("change", updateForm);
+companion.addEventListener("change", updateForm);
+updateForm();
+
+// DEMONSTRACYJNY ZAPIS RSVP
+
+form.addEventListener("submit", event => {
+    event.preventDefault();
+
+    const response = Object.fromEntries(new FormData(form));
+    response.createdAt = new Date().toISOString();
+
+    try {
+        const responses = JSON.parse(
+            localStorage.getItem("weddingRSVP") || "[]"
+        );
+
+        responses.push(response);
+
+        localStorage.setItem(
+            "weddingRSVP",
+            JSON.stringify(responses)
+        );
+
+        document.getElementById("formContent").hidden = true;
+        document.getElementById("successMessage").hidden = false;
+
+        form.reset();
+        updateForm();
+
+    } catch (error) {
+        alert("Nie udało się zapisać odpowiedzi.");
+    }
+});
+
+</script>
+
+</body>
+</html>
